@@ -215,7 +215,7 @@ st.caption(
 )
 
 # ==================================================
-# 8. LABOR FORCE TRENDS
+# 8. Charts
 # ==================================================
 
 st.header("Labor Force Statistics")
@@ -245,6 +245,19 @@ fig.update_layout(
 )
 
 st.plotly_chart(fig, use_container_width=True)
+
+
+#2
+st.subheader("Employed Persons per Selected Month/Year")
+
+bar_df = filtered_df.copy()
+bar_df["All"] = bar_df["Month"].astype(str) + " " + bar_df["Year"].astype(int).astype(str)
+
+soe = px.bar(bar_df, x="All", y="Employed Persons", text_auto=True, title="Employed Persons per Selected Month/Year")
+
+soe.update_layout(plot_bgcolor="white", paper_bgcolor="white", font=dict(color="black"), xaxis_showgrid=False, yaxis_showgrid=False, yaxis_visible=False, xaxis=dict(title="Month/Year", color="black"), title_font=dict(color="black"), hovermode="x unified")
+
+st.plotly_chart(soe, use_container_width=True)
 
 # ==================================================
 # 9. DATA TABLE
