@@ -8,11 +8,7 @@ from pathlib import Path
 # 1. PAGE CONFIGURATION
 # ==================================================
 
-st.set_page_config(
-    page_title="U.S. Employment Dashboard",
-    page_icon="📊",
-    layout="wide"
-)
+st.set_page_config(page_title="U.S. Employment Dashboard", page_icon="📊", layout="wide")
 
 # ==================================================
 # 2. DASHBOARD DESIGN
@@ -22,17 +18,8 @@ st.markdown("""
 <style>
 .main {background-color: #FFFFFF;}
 h1, h2, h3, p, label, span {color: #000000;}
-[data-testid="stAppViewContainer"],
-[data-testid="stHeader"],
-[data-testid="stSidebar"] {
-    background-color: #FFFFFF;
-}
-[data-testid="stMetric"] {
-    background-color: white;
-    border: 1px solid #E2E8F0;
-    padding: 18px;
-    border-radius: 10px;
-}
+[data-testid="stAppViewContainer"], [data-testid="stHeader"], [data-testid="stSidebar"] {background-color: #FFFFFF;}
+[data-testid="stMetric"] {background-color: white; border: 1px solid #E2E8F0; padding: 18px; border-radius: 10px;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -46,25 +33,12 @@ DATA_FILE = Path(__file__).resolve().parent / "data" / "BLS_Employment_Data.csv"
 def load_data():
     df = pd.read_csv(DATA_FILE)
 
-    month_order = {
-        "January": 1, "February": 2, "March": 3,
-        "April": 4, "May": 5, "June": 6,
-        "July": 7, "August": 8, "September": 9,
-        "October": 10, "November": 11, "December": 12
-    }
+    month_order = {"January": 1, "February": 2, "March": 3, "April": 4, "May": 5, "June": 6, "July": 7, "August": 8, "September": 9, "October": 10, "November": 11, "December": 12}
 
     df["Year"] = pd.to_numeric(df["Year"], errors="coerce")
     df["Month_Number"] = df["Month"].map(month_order)
 
-    df["Date"] = pd.to_datetime(
-        dict(
-            year=df["Year"],
-            month=df["Month_Number"],
-            day=1
-        ),
-        errors="coerce"
-    )
-
+    df["Date"] = pd.to_datetime(dict(year=df["Year"], month=df["Month_Number"], day=1), errors="coerce")
     df = df.dropna(subset=["Date"]).copy()
 
     for column in df.columns:
@@ -78,16 +52,12 @@ try:
     df = load_data()
 
 except FileNotFoundError:
-    st.error(
-        "Dataset not found. Please check that "
-        "data/BLS_Employment_Data.csv exists in your repository."
-    )
+    st.error("Dataset not found. Please check that data/BLS_Employment_Data.csv exists in your repository.")
     st.stop()
 
 except Exception as error:
     st.error(f"Unable to load dataset: {error}")
     st.stop()
-
 
 if df.empty:
     st.error("The dataset contains no usable monthly records.")
@@ -106,10 +76,7 @@ labor_indicators = [
     "Employment Population Ratio"
 ]
 
-available_labor = [
-    x for x in labor_indicators
-    if x in df.columns
-]
+available_labor = [x for x in labor_indicators if x in df.columns]
 
 if not available_labor:
     st.error("No labor force indicators were found in the dataset.")
@@ -121,19 +88,11 @@ if not available_labor:
 
 st.title("U.S. Employment Statistics Dashboard")
 
-st.markdown(
-    "Explore U.S. labor force trends, employment levels, "
-    "unemployment rates, and labor force participation "
-    "using monthly data from the U.S. Bureau of Labor Statistics."
-)
+st.markdown("Explore U.S. labor force trends, employment levels, unemployment rates, and labor force participation using monthly data from the U.S. Bureau of Labor Statistics.")
 
 latest_date = df["Date"].max()
 
-st.caption(
-    f"Data period: {df['Date'].min():%B %Y} – "
-    f"{latest_date:%B %Y} | "
-    "Source: U.S. Bureau of Labor Statistics"
-)
+st.caption(f"Data period: {df['Date'].min():%B %Y} – {latest_date:%B %Y} | Source: U.S. Bureau of Labor Statistics")
 
 # ==================================================
 # 6. SIDEBAR FILTERS
@@ -142,31 +101,24 @@ st.caption(
 st.sidebar.title("Dashboard Filters")
 st.sidebar.markdown("### Date Range")
 
-min_date = df["Date"].min().date()
+dashboard_start = pd.Timestamp("2026-01-01").date()
+
+min_date = max(df["Date"].min().date(), dashboard_start)
 max_date = df["Date"].max().date()
 
-start_date = st.sidebar.date_input(
-    "Start date",
-    value=min_date,
-    min_value=min_date,
-    max_value=max_date
-)
+if min_date > max_date:
+    st.error("No data is available from January 2026 onward.")
+    st.stop()
 
-end_date = st.sidebar.date_input(
-    "End date",
-    value=max_date,
-    min_value=min_date,
-    max_value=max_date
-)
+start_date = st.sidebar.date_input("Start date", value=min_date, min_value=min_date, max_value=max_date)
+
+end_date = st.sidebar.date_input("End date", value=max_date, min_value=min_date, max_value=max_date)
 
 if start_date > end_date:
     st.error("Start date cannot be after end date.")
     st.stop()
 
-filtered_df = df[
-    (df["Date"] >= pd.Timestamp(start_date)) &
-    (df["Date"] <= pd.Timestamp(end_date))
-].copy()
+filtered_df = df[(df["Date"] >= pd.Timestamp(start_date)) & (df["Date"] <= pd.Timestamp(end_date))].copy()
 
 if filtered_df.empty:
     st.warning("No data available for this date range.")
@@ -189,65 +141,36 @@ key_metrics = [
     ("Labor Force Participation", "Labor Force Participation Rate", "percent")
 ]
 
-for container, (label, column, metric_type) in zip(
-    metric_columns, key_metrics
-):
+for container, (label, column, metric_type) in zip(metric_columns, key_metrics):
     if column in filtered_df.columns:
         value = latest[column]
 
         if pd.notna(value):
-            display_value = (
-                f"{value:.1f}%"
-                if metric_type == "percent"
-                else f"{value:,.0f}"
-            )
-
-            container.metric(
-                label=label,
-                value=display_value
-            )
+            display_value = f"{value:.1f}%" if metric_type == "percent" else f"{value:,.0f}"
+            container.metric(label=label, value=display_value)
         else:
             container.metric(label, "N/A")
 
-st.caption(
-    f"Latest available observation in selected period: "
-    f"{latest['Date']:%B %Y}"
-)
+st.caption(f"Latest available observation in selected period: {latest['Date']:%B %Y}")
 
 # ==================================================
-# 8. Charts
+# 8. LABOR FORCE TRENDS
 # ==================================================
 
 st.header("Labor Force Statistics")
 
-selected_labor = st.selectbox(
-    "Select a labor force indicator",
-    available_labor,
-    key="labor_select"
-)
+selected_labor = st.selectbox("Select a labor force indicator", available_labor, key="labor_select")
 
-fig = px.line(
-    filtered_df,
-    x="Date",
-    y=selected_labor,
-    markers=True,
-    title=f"{selected_labor} Over Time"
-)
+fig = px.line(filtered_df, x="Date", y=selected_labor, markers=True, title=f"{selected_labor} Over Time")
 
-fig.update_layout(
-    plot_bgcolor="white",
-    paper_bgcolor="white",
-    font=dict(color="black"),
-    xaxis=dict(color="black", title="Month"),
-    yaxis=dict(color="black", title=selected_labor),
-    title_font=dict(color="black"),
-    hovermode="x unified"
-)
+fig.update_layout(plot_bgcolor="white", paper_bgcolor="white", font=dict(color="black"), xaxis=dict(color="black", title="Month"), yaxis=dict(color="black", title=selected_labor), title_font=dict(color="black"), hovermode="x unified")
 
 st.plotly_chart(fig, use_container_width=True)
 
+# ==================================================
+# 9. EMPLOYED PERSONS BAR CHART
+# ==================================================
 
-#2
 st.subheader("Employed Persons per Selected Month/Year")
 
 bar_df = filtered_df.copy()
@@ -260,46 +183,28 @@ soe.update_layout(plot_bgcolor="white", paper_bgcolor="white", font=dict(color="
 st.plotly_chart(soe, use_container_width=True)
 
 # ==================================================
-# 9. DATA TABLE
+# 10. DATA TABLE
 # ==================================================
 
 st.header("Monthly Employment Data")
 
 with st.expander("View Complete Dataset"):
-
-    display_df = filtered_df.drop(
-        columns=["Date", "Month_Number"],
-        errors="ignore"
-    )
-
-    st.dataframe(
-        display_df,
-        use_container_width=True,
-        hide_index=True
-    )
+    display_df = filtered_df.drop(columns=["Date", "Month_Number"], errors="ignore")
+    st.dataframe(display_df, use_container_width=True, hide_index=True)
 
 # ==================================================
-# 10. DOWNLOAD DATA
+# 11. DOWNLOAD DATA
 # ==================================================
 
 st.header("Download Data")
 
-download_df = filtered_df.drop(
-    columns=["Date", "Month_Number"],
-    errors="ignore"
-)
-
+download_df = filtered_df.drop(columns=["Date", "Month_Number"], errors="ignore")
 csv = download_df.to_csv(index=False).encode("utf-8")
 
-st.download_button(
-    label="Download Filtered Employment Data",
-    data=csv,
-    file_name="BLS_Employment_Data.csv",
-    mime="text/csv"
-)
+st.download_button(label="Download Filtered Employment Data", data=csv, file_name="BLS_Employment_Data.csv", mime="text/csv")
 
 # ==================================================
-# 11. FOOTER
+# 12. FOOTER
 # ==================================================
 
 st.divider()
@@ -307,8 +212,6 @@ st.divider()
 st.markdown("""
 **Data Source:** U.S. Bureau of Labor Statistics (BLS)
 
-**Update Process:** Monthly data is retrieved through the
-BLS Public API using GitHub Actions. The dashboard reads
-the saved CSV dataset and does not make API requests
-when visitors open the dashboard.
+**Update Process:** Monthly data is retrieved through the BLS Public API using GitHub Actions. The dashboard reads the saved CSV dataset and does not make API requests when visitors open the dashboard.
 """)
+
