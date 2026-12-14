@@ -184,9 +184,9 @@ fig.update_layout(
 st.plotly_chart(fig, use_container_width=True)
 
 # ==================================================
-# 9. EMPLOYED PERSONS BAR CHART
+# 9. Bar Charts
 # ==================================================
-
+# $$$$$$$$$$$$$$$$$ EMPLOYED PERSONS BAR CHART
 st.subheader("Employed Persons per Selected Month/Year")
 
 bar_df = filtered_df.dropna(subset=["Employed Persons"]).copy()
@@ -232,6 +232,46 @@ soe.update_layout(
 
 st.plotly_chart(soe, use_container_width=True)
 
+# $$$$$$$$$$$$$$$$$ Unemployed Persons BAR CHART
+
+soe = px.bar(
+    bar_df,
+    x="All",
+    y="Unemployed Persons",
+    text_auto=".1f",
+    title="Employed Persons per Selected Month/Year"
+)
+
+soe.update_traces(
+    textposition="outside",
+    textfont=dict(color="black", size=12)
+)
+
+min_value = bar_df["Unemployed Persons"].min()
+max_value = bar_df["Unemployed Persons"].max()
+
+soe.update_layout(
+    plot_bgcolor="white",
+    paper_bgcolor="white",
+    font=dict(color="black", size=13),
+    xaxis=dict(
+        title=dict(text="Month/Year", font=dict(color="black")),
+        color="black",
+        showgrid=False,
+        tickfont=dict(color="black")
+    ),
+    yaxis=dict(
+        title=dict(text="Unemployed Persons (Thousands)", font=dict(color="black")),
+        color="black",
+        showgrid=False,
+        tickfont=dict(color="black"),
+        range=[min_value * 0.995, max_value * 1.005]
+    ),
+    title_font=dict(color="black"),
+    hovermode="x unified"
+)
+
+st.plotly_chart(soe, use_container_width=True)
 # ==================================================
 # 10. DATA TABLE
 # ==================================================
