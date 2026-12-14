@@ -173,12 +173,18 @@ st.plotly_chart(fig, use_container_width=True)
 
 st.subheader("Employed Persons per Selected Month/Year")
 
-bar_df = filtered_df.copy()
-bar_df["All"] = bar_df["Month"].astype(str) + " " + bar_df["Year"].astype(int).astype(str)
+bar_df = filtered_df.dropna(subset=["Employed Persons"]).copy()
+bar_df = bar_df.sort_values("Date")
+bar_df["All"] = bar_df["Date"].dt.strftime("%b %Y")
 
-soe = px.bar(bar_df, x="All", y="Employed Persons", text_auto=True, title="Employed Persons per Selected Month/Year")
+soe = px.bar(bar_df, x="All", y="Employed Persons", text_auto=".1f", title="Employed Persons per Selected Month/Year")
 
-soe.update_layout(plot_bgcolor="white", paper_bgcolor="white", font=dict(color="black"), xaxis_showgrid=False, yaxis_showgrid=False, yaxis_visible=False, xaxis=dict(title="Month/Year", color="black"), title_font=dict(color="black"), hovermode="x unified")
+soe.update_traces(textposition="outside")
+
+min_value = bar_df["Employed Persons"].min()
+max_value = bar_df["Employed Persons"].max()
+
+soe.update_layout(plot_bgcolor="white", paper_bgcolor="white", font=dict(color="black"), xaxis=dict(title="Month/Year", color="black", showgrid=False), yaxis=dict(title="Employed Persons (Thousands)", color="black", showgrid=False, range=[min_value * 0.995, max_value * 1.005]), title_font=dict(color="black"), hovermode="x unified")
 
 st.plotly_chart(soe, use_container_width=True)
 
