@@ -163,7 +163,23 @@ selected_labor = st.selectbox("Select a labor force indicator", available_labor,
 
 fig = px.line(filtered_df, x="Date", y=selected_labor, markers=True, title=f"{selected_labor} Over Time")
 
-fig.update_layout(plot_bgcolor="white", paper_bgcolor="white", font=dict(color="black", size=13), xaxis=dict(color="black", title="Month", tickfont=dict(color="black")), yaxis=dict(color="black", title=selected_labor, tickfont=dict(color="black")), title_font=dict(color="black"), hovermode="x unified")
+fig.update_layout(
+    plot_bgcolor="white",
+    paper_bgcolor="white",
+    font=dict(color="black", size=13),
+    xaxis=dict(
+        color="black",
+        title=dict(text="Month", font=dict(color="black")),
+        tickfont=dict(color="black")
+    ),
+    yaxis=dict(
+        color="black",
+        title=dict(text=selected_labor, font=dict(color="black")),
+        tickfont=dict(color="black")
+    ),
+    title_font=dict(color="black"),
+    hovermode="x unified"
+)
 
 st.plotly_chart(fig, use_container_width=True)
 
@@ -177,14 +193,42 @@ bar_df = filtered_df.dropna(subset=["Employed Persons"]).copy()
 bar_df = bar_df.sort_values("Date")
 bar_df["All"] = bar_df["Date"].dt.strftime("%b %Y")
 
-soe = px.bar(bar_df, x="All", y="Employed Persons", text_auto=".1f", title="Employed Persons per Selected Month/Year")
+soe = px.bar(
+    bar_df,
+    x="All",
+    y="Employed Persons",
+    text_auto=".1f",
+    title="Employed Persons per Selected Month/Year"
+)
 
-soe.update_traces(textposition="outside", textfont=dict(color="black", size=12))
+soe.update_traces(
+    textposition="outside",
+    textfont=dict(color="black", size=12)
+)
 
 min_value = bar_df["Employed Persons"].min()
 max_value = bar_df["Employed Persons"].max()
 
-soe.update_layout(plot_bgcolor="white", paper_bgcolor="white", font=dict(color="black", size=13), xaxis=dict(title="Month/Year", color="black", showgrid=False, tickfont=dict(color="black")), yaxis=dict(title="Employed Persons (Thousands)", color="black", showgrid=False, tickfont=dict(color="black"), range=[min_value * 0.995, max_value * 1.005]), title_font=dict(color="black"), hovermode="x unified")
+soe.update_layout(
+    plot_bgcolor="white",
+    paper_bgcolor="white",
+    font=dict(color="black", size=13),
+    xaxis=dict(
+        title=dict(text="Month/Year", font=dict(color="black")),
+        color="black",
+        showgrid=False,
+        tickfont=dict(color="black")
+    ),
+    yaxis=dict(
+        title=dict(text="Employed Persons (Thousands)", font=dict(color="black")),
+        color="black",
+        showgrid=False,
+        tickfont=dict(color="black"),
+        range=[min_value * 0.995, max_value * 1.005]
+    ),
+    title_font=dict(color="black"),
+    hovermode="x unified"
+)
 
 st.plotly_chart(soe, use_container_width=True)
 
@@ -207,7 +251,12 @@ st.header("Download Data")
 download_df = filtered_df.drop(columns=["Date", "Month_Number"], errors="ignore")
 csv = download_df.to_csv(index=False).encode("utf-8")
 
-st.download_button(label="Download Filtered Employment Data", data=csv, file_name="BLS_Employment_Data.csv", mime="text/csv")
+st.download_button(
+    label="Download Filtered Employment Data",
+    data=csv,
+    file_name="BLS_Employment_Data.csv",
+    mime="text/csv"
+)
 
 # ==================================================
 # 12. FOOTER
@@ -220,4 +269,5 @@ st.markdown("""
 
 **Update Process:** Monthly data is retrieved through the BLS Public API using GitHub Actions. The dashboard reads the saved CSV dataset and does not make API requests when visitors open the dashboard.
 """)
+
 
