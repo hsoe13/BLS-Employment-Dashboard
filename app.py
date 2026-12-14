@@ -202,6 +202,7 @@ soe = px.bar(
 )
 
 soe.update_traces(
+    marker_color="#142D4E",
     textposition="outside",
     textfont=dict(color="black", size=12)
 )
@@ -243,6 +244,7 @@ soe = px.bar(
 )
 
 soe.update_traces(
+    marker_color="#142D4E",
     textposition="outside",
     textfont=dict(color="black", size=12)
 )
