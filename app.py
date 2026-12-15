@@ -157,8 +157,6 @@ for container, (label, column, metric_type) in zip(metric_columns, key_metrics):
         else:
             container.metric(label, "N/A")
 
-st.caption(f"Latest available observation in selected period: {latest['Date']:%B %Y}")
-
 # ==================================================
 # 8. LABOR FORCE TRENDS
 # ==================================================
