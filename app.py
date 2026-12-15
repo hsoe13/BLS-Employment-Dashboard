@@ -359,8 +359,11 @@ st.markdown("""
 **Update Process:** Monthly data is retrieved through the BLS Public API using GitHub Actions.
 
 **Development Resources:
+
 **YouTube tutorials: Used as learning references for Python, Streamlit, data visualization, and dashboard development.
+
 **link to YouTube: https://www.youtube.com/watch?v=asFqpMDSPdM
+
 **link to YouTube: https://www.youtube.com/watch?v=p2pXpcXPoGk&t=233s
 """)
 
