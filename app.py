@@ -85,7 +85,7 @@ if not available_labor:
 
 st.title("U.S. Employment Statistics Dashboard")
 
-st.markdown("Explore U.S. labor force trends, employment levels, unemployment rates, and labor force participation using monthly data from the U.S. Bureau of Labor Statistics.")
+st.markdown("Explore the U.S. labor force trends, employment levels, unemployment rates, and labor force participation using monthly data from the U.S. Bureau of Labor Statistics.")
 
 latest_date = df["Date"].max()
 
@@ -347,7 +347,7 @@ st.divider()
 st.markdown("""
 **Data Source:** U.S. Bureau of Labor Statistics (BLS)
 
-**Update Process:** Monthly data is retrieved through the BLS Public API using GitHub Actions. The dashboard reads the saved CSV dataset and does not make API requests when visitors open the dashboard.
+**Update Process:** Monthly data is retrieved through the BLS Public API using GitHub Actions.
 """)
 
 
