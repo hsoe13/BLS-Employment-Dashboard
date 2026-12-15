@@ -98,13 +98,13 @@ st.markdown("Explore the U.S. labor force trends, employment levels, unemploymen
 
 latest_date = df["Date"].max()
 
-st.caption(f"Data period: {df['Date'].min():%B %Y} – {latest_date:%B %Y} | Source: U.S. Bureau of Labor Statistics")
+st.caption(f"Source: U.S. Bureau of Labor Statistics")
 
 # ==================================================
 # 6. SIDEBAR FILTERS
 # ==================================================
 
-st.sidebar.title("Dashboard Filters")
+st.sidebar.title("Please Select Date")
 st.sidebar.markdown("### Date Range")
 
 dashboard_start = pd.Timestamp("2026-01-01").date()
@@ -136,7 +136,7 @@ latest = filtered_df.iloc[-1]
 # 7. KEY EMPLOYMENT INDICATORS
 # ==================================================
 
-st.header("Key Employment Indicators")
+st.header("KPI")
 
 metric_columns = st.columns(4)
 
@@ -163,7 +163,7 @@ for container, (label, column, metric_type) in zip(metric_columns, key_metrics):
 
 st.header("Labor Force Statistics")
 
-selected_labor = st.selectbox("Select a labor force indicator", available_labor, key="labor_select")
+selected_labor = st.selectbox("Please select one indicator", available_labor, key="labor_select")
 
 fig = px.line(filtered_df, x="Date", y=selected_labor, markers=True, title=f"{selected_labor} Over Time")
 
