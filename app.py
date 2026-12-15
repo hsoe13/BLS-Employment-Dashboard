@@ -274,6 +274,48 @@ soe.update_layout(
 )
 
 st.plotly_chart(soe, use_container_width=True)
+
+# $$$$$$$$$$$$$$$$$ Civilian Labor Force BAR CHART
+
+soe = px.bar(
+    bar_df,
+    x="All",
+    y="Civilian Labor Force",
+    text_auto=".1f",
+    title="Civilian Labor Force per Selected Month/Year"
+)
+
+soe.update_traces(
+    marker_color="#142D4E",
+    textposition="outside",
+    textfont=dict(color="black", size=12)
+)
+
+min_value = bar_df["Civilian Labor Force"].min()
+max_value = bar_df["Civilian Labor Force"].max()
+
+soe.update_layout(
+    plot_bgcolor="white",
+    paper_bgcolor="white",
+    font=dict(color="black", size=13),
+    xaxis=dict(
+        title=dict(text="Month/Year", font=dict(color="black")),
+        color="black",
+        showgrid=False,
+        tickfont=dict(color="black")
+    ),
+    yaxis=dict(
+        title=dict(text="Civilian Labor Force (Thousands)", font=dict(color="black")),
+        color="black",
+        showgrid=False,
+        tickfont=dict(color="black"),
+        range=[min_value * 0.995, max_value * 1.005]
+    ),
+    title_font=dict(color="black"),
+    hovermode="x unified"
+)
+
+st.plotly_chart(soe, use_container_width=True)
 # ==================================================
 # 10. DATA TABLE
 # ==================================================
