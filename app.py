@@ -1,4 +1,13 @@
 
+#Development Resources:
+
+#YouTube tutorials: Used as learning references for Python, Streamlit, data visualization, and dashboard development.
+    #link to YouTube: https://www.youtube.com/watch?v=asFqpMDSPdM
+#ChatGPT: Used for code explanations, and improving dashboard functionality.
+    #Use ChatGPT on to improve Section 2, 3, 4, 6. 
+#The rest are my Original Code
+
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -348,6 +357,14 @@ st.markdown("""
 **Data Source:** U.S. Bureau of Labor Statistics (BLS)
 
 **Update Process:** Monthly data is retrieved through the BLS Public API using GitHub Actions.
+
 """)
 
+#Development Resources:
+
+#YouTube tutorials: Used as learning references for Python, Streamlit, data visualization, and dashboard development.
+    #link to YouTube: https://www.youtube.com/watch?v=asFqpMDSPdM
+#ChatGPT: Used for code explanations, and improving dashboard functionality.
+    #Use ChatGPT on to improve Section 2, 3, 4, 6. 
+#The rest are my Original Code
 
