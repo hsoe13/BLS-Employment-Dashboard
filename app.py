@@ -68,9 +68,6 @@ if df.empty:
 # ==================================================
 
 labor_indicators = [
-    "Civilian Labor Force",
-    "Employed Persons",
-    "Unemployed Persons",
     "Unemployment Rate",
     "Labor Force Participation Rate",
     "Employment Population Ratio"
@@ -187,7 +184,7 @@ st.plotly_chart(fig, use_container_width=True)
 # 9. Bar Charts
 # ==================================================
 # $$$$$$$$$$$$$$$$$ EMPLOYED PERSONS BAR CHART
-st.subheader("Employed Persons per Selected Month/Year")
+st.subheader("Monthly Overview")
 
 bar_df = filtered_df.dropna(subset=["Employed Persons"]).copy()
 bar_df = bar_df.sort_values("Date")
