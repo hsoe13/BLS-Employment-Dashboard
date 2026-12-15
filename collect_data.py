@@ -206,15 +206,3 @@ for column in series_dict.values():
 # --------------------------------------------------
 
 combined.to_csv(CSV_FILE, index=False)
-
-print("\nBLS DATA UPDATE COMPLETED!")
-print("--------------------------------")
-print("Total records:", len(combined))
-print("Total indicators:", len(series_dict))
-print("Date range:",
-      combined["Month"].iloc[0],
-      combined["Year"].iloc[0],
-      "to",
-      combined["Month"].iloc[-1],
-      combined["Year"].iloc[-1])
-print("Saved to:", CSV_FILE)
