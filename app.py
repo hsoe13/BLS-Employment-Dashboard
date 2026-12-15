@@ -322,9 +322,8 @@ st.plotly_chart(soe, use_container_width=True)
 
 st.header("Monthly Employment Data")
 
-with st.expander("View Complete Dataset"):
-    display_df = filtered_df.drop(columns=["Date", "Month_Number"], errors="ignore")
-    st.dataframe(display_df, use_container_width=True, hide_index=True)
+display_df = filtered_df.drop(columns=["Date", "Month_Number"], errors="ignore")
+st.dataframe(display_df, use_container_width=True, hide_index=True)
 
 # ==================================================
 # 11. DOWNLOAD DATA
