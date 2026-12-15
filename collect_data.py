@@ -1,3 +1,8 @@
+#Development Resources:
+
+#API from US Labor Statistic: Section 1 - 6 are from US Labor Statistic
+#ChatGPT: Section 1 - 6 are from US Labor Statistic and improved by ChatGPT
+#My Code: Data Cleaning and Sorting Data and updating data are My Original code
 
 import requests
 import pandas as pd
